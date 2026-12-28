@@ -159,56 +159,57 @@ class InvitationHandler(SimpleHTTPRequestHandler):
         print("[%s] %s" % (self.log_date_time_string(), fmt % args))
 
 
-try:
-    from flask import Flask, request, send_from_directory
-except ImportError:
-    Flask = None
+from flask import Flask, request, send_from_directory
 
-if Flask is not None:
-    app = Flask(__name__)
+app = Flask(__name__)
 
-    @app.get("/api/invitation")
-    def invitation_api():
-        return send_from_directory(INVITATION.parent, INVITATION.name, mimetype="application/json")
 
-    @app.get("/api/rsvps")
-    def rsvps_api():
-        try:
-            rows = load_rsvps()
-        except (OSError, RuntimeError, urllib.error.URLError) as exc:
-            return {"ok": False, "error": str(exc) or "The guest list could not be loaded."}, 500
-        body = json.dumps(rows, indent=2)
-        return body, 200, {"Content-Type": "application/json; charset=utf-8"}
+@app.get("/api/invitation")
+def invitation_api():
+    return send_from_directory(INVITATION.parent, INVITATION.name, mimetype="application/json")
 
-    @app.post("/api/rsvp")
-    def rsvp_api():
-        raw = request.get_data(cache=True) or b""
-        if len(raw) <= 0 or len(raw) > 8000:
-            return {"ok": False, "error": "That reply is too large."}, 413
-        payload = request.get_json(silent=True)
-        if not isinstance(payload, dict):
-            return {"ok": False, "error": "Could not read that reply."}, 400
-        try:
-            code, body = save_rsvp(payload)
-        except (OSError, RuntimeError, urllib.error.URLError) as exc:
-            return {"ok": False, "error": str(exc) or "The guest list could not be saved."}, 500
-        return body, code
 
-    @app.get("/")
-    def home():
-        return send_from_directory(ROOT, "index.html")
+@app.get("/api/rsvps")
+def rsvps_api():
+    try:
+        rows = load_rsvps()
+    except (OSError, RuntimeError, urllib.error.URLError) as exc:
+        return {"ok": False, "error": str(exc) or "The guest list could not be loaded."}, 500
+    body = json.dumps(rows, indent=2)
+    return body, 200, {"Content-Type": "application/json; charset=utf-8"}
 
-    @app.get("/<path:filename>")
-    def site_file(filename: str):
-        target = (ROOT / filename).resolve()
-        if (
-            filename.startswith(".")
-            or ROOT not in target.parents
-            or not target.is_file()
-            or target.resolve() == RSVPS.resolve()
-        ):
-            return {"ok": False, "error": "Not found."}, 404
-        return send_from_directory(target.parent, target.name)
+
+@app.post("/api/rsvp")
+def rsvp_api():
+    raw = request.get_data(cache=True) or b""
+    if len(raw) <= 0 or len(raw) > 8000:
+        return {"ok": False, "error": "That reply is too large."}, 413
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return {"ok": False, "error": "Could not read that reply."}, 400
+    try:
+        code, body = save_rsvp(payload)
+    except (OSError, RuntimeError, urllib.error.URLError) as exc:
+        return {"ok": False, "error": str(exc) or "The guest list could not be saved."}, 500
+    return body, code
+
+
+@app.get("/")
+def home():
+    return send_from_directory(ROOT, "index.html")
+
+
+@app.get("/<path:filename>")
+def site_file(filename: str):
+    target = (ROOT / filename).resolve()
+    if (
+        filename.startswith(".")
+        or ROOT not in target.parents
+        or not target.is_file()
+        or target.resolve() == RSVPS.resolve()
+    ):
+        return {"ok": False, "error": "Not found."}, 404
+    return send_from_directory(target.parent, target.name)
 
 
 def main() -> None:
