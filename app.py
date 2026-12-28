@@ -81,6 +81,65 @@ def supabase_request(method: str, query: str, payload: dict | None = None):
     return response.json()
 
 
+def build_guest_pdf(rows: list) -> bytes:
+    from fpdf import FPDF
+
+    class Page(FPDF):
+        def header(self):
+            self.set_fill_color(254, 242, 239)
+            self.rect(0, 0, self.w, self.h, "F")
+
+    pdf = Page(format="A5")
+    pdf.set_auto_page_break(auto=True, margin=16)
+    pdf.add_font("Script", "", str(ROOT / "assets" / "fonts" / "GreatVibes-Regular.ttf"))
+    pdf.add_font("Text", "", str(ROOT / "assets" / "fonts" / "CormorantGaramond.ttf"))
+    pdf.add_page()
+    pdf.set_text_color(243, 149, 164)
+    pdf.set_font("Script", size=42)
+    pdf.cell(0, 18, "Tilly's", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(187, 171, 122)
+    pdf.set_font("Text", size=13)
+    pdf.cell(0, 8, "FAIRY FIRST BIRTHDAY", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_draw_color(243, 149, 164)
+    pdf.set_line_width(0.4)
+    mid = pdf.w / 2
+    pdf.line(mid - 28, pdf.get_y() + 2, mid + 28, pdf.get_y() + 2)
+    pdf.ln(8)
+    pdf.set_text_color(159, 114, 96)
+    pdf.set_font("Text", size=16)
+    pdf.cell(0, 8, "Guest list", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(4)
+
+    if not rows:
+        pdf.set_font("Text", size=13)
+        pdf.multi_cell(0, 7, "No names have been saved yet.", align="C")
+    else:
+        for row in rows:
+            if pdf.get_y() > pdf.h - 36:
+                pdf.add_page()
+            name = str(row.get("name") or "Guest")
+            coming = "Coming" if row.get("attending") == "yes" else "Can't make it"
+            answer = str(row.get("attending_answer") or "").strip()
+            song = str(row.get("song") or "").strip()
+            top = pdf.get_y()
+            pdf.set_fill_color(255, 250, 247)
+            pdf.set_draw_color(243, 195, 203)
+            pdf.rect(14, top, pdf.w - 28, 24, "DF")
+            pdf.set_xy(18, top + 3)
+            pdf.set_text_color(159, 114, 96)
+            pdf.set_font("Text", size=14)
+            pdf.cell(pdf.w - 36, 6, name, new_x="LMARGIN", new_y="NEXT")
+            pdf.set_x(18)
+            pdf.set_font("Text", size=11)
+            detail = coming if not answer else coming + "  ·  " + answer
+            if song:
+                detail += "  ·  " + song
+            pdf.cell(pdf.w - 36, 6, detail)
+            pdf.set_y(top + 28)
+
+    return bytes(pdf.output())
+
+
 def load_rsvps() -> list:
     rows = supabase_request(
         "GET",
@@ -119,6 +178,20 @@ class InvitationHandler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/invitation":
             self._send(200, INVITATION.read_bytes(), "application/json; charset=utf-8")
+            return
+        if path == "/api/rsvps.pdf":
+            try:
+                pdf = build_guest_pdf(load_rsvps())
+            except (OSError, RuntimeError) as exc:
+                self._send_json(500, {"ok": False, "error": str(exc) or "The guest list could not be loaded."})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/pdf")
+            self.send_header("Content-Disposition", "attachment; filename=tilly-guest-list.pdf")
+            self.send_header("Content-Length", str(len(pdf)))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(pdf)
             return
         if path == "/api/rsvps":
             try:
@@ -171,7 +244,7 @@ class InvitationHandler(SimpleHTTPRequestHandler):
         print("[%s] %s" % (self.log_date_time_string(), fmt % args))
 
 
-from flask import Flask, request, send_from_directory
+from flask import Flask, Response, request, send_from_directory
 
 app = Flask(__name__)
 
@@ -179,6 +252,19 @@ app = Flask(__name__)
 @app.get("/api/invitation")
 def invitation_api():
     return send_from_directory(INVITATION.parent, INVITATION.name, mimetype="application/json")
+
+
+@app.get("/api/rsvps.pdf")
+def rsvps_pdf():
+    try:
+        pdf = build_guest_pdf(load_rsvps())
+    except (OSError, RuntimeError) as exc:
+        return {"ok": False, "error": str(exc) or "The guest list could not be loaded."}, 500
+    return Response(
+        pdf,
+        mimetype="application/pdf",
+        headers={"Content-Disposition": "attachment; filename=tilly-guest-list.pdf"},
+    )
 
 
 @app.get("/api/rsvps")

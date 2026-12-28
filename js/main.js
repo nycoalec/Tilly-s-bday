@@ -93,24 +93,28 @@
 
   document.getElementById("download-rsvps").addEventListener("click", function () {
     note.textContent = "Preparing the guest list…";
-    fetch("/api/rsvps")
+    fetch("/api/rsvps.pdf")
       .then(function (res) {
-        if (!res.ok) throw new Error("missing");
-        return res.json();
+        const type = res.headers.get("content-type") || "";
+        if (!res.ok || type.indexOf("pdf") === -1) {
+          return res.json().then(function (data) {
+            throw new Error((data && data.error) || "missing");
+          });
+        }
+        return res.blob();
       })
-      .then(function (rows) {
-        const file = new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" });
+      .then(function (file) {
         const link = document.createElement("a");
         link.href = URL.createObjectURL(file);
-        link.download = "rsvp-names.json";
+        link.download = "tilly-guest-list.pdf";
         link.click();
         URL.revokeObjectURL(link.href);
-        note.textContent = rows.length
-          ? "Downloaded " + rows.length + (rows.length === 1 ? " name." : " names.")
-          : "No names have been saved yet.";
+        note.textContent = "Downloaded the guest list.";
       })
-      .catch(function () {
-        note.textContent = "The guest list could not be downloaded.";
+      .catch(function (err) {
+        note.textContent = err && err.message && err.message !== "missing"
+          ? err.message
+          : "The guest list could not be downloaded.";
       });
   });
 
