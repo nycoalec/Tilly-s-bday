@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tilly’s Fairy First Birthday</title>
+  <meta name="description" content="Please join us for Tilly’s fairy first birthday.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <img class="loader-wing left" src="assets/art/butterfly.png" alt="">
+    <img class="loader-wing right" src="assets/art/butterfly.png" alt="">
+    <img class="loader-cake" src="assets/art/cake.gif" alt="">
+    <p class="loader-name">Tilly’s</p>
+    <p class="loader-line">fairy first birthday</p>
+    <div class="loader-bar" aria-hidden="true"><span></span></div>
+    <p class="loader-wait">Opening the invitation</p>
+  </div>
+  <main class="page">
+    <section class="hero" aria-label="Invitation">
+      <div class="blossoms" aria-hidden="true">
+        <img class="bloom side left" src="assets/art/bloom-side.png" alt="">
+        <img class="bloom top left" src="assets/art/bloom-top.png" alt="">
+        <img class="bloom top right" src="assets/art/bloom-top.png" alt="">
+        <img class="bloom side right" src="assets/art/bloom-side.png" alt="">
+      </div>
+
+      <div class="crest reveal">
+        <img class="bow" src="assets/art/bow.png" alt="">
+        <img class="bfly b1" src="assets/art/butterfly.png" alt="">
+        <img class="bfly b2" src="assets/art/butterfly.png" alt="">
+        <img class="bfly b3" src="assets/art/butterfly.png" alt="">
+        <img class="bfly b4" src="assets/art/butterfly.png" alt="">
+        <img class="fairy fly" src="assets/art/fairy-fly.png" alt="">
+        <div class="crest-copy">
+          <p class="kicker" data-field="invite.kicker">please join us for</p>
+          <h1 data-field="child.name">Tilly’s</h1>
+          <p class="script-line" data-field="child.script">fairy first</p>
+          <p class="occasion" data-field="invite.occasion">Birthday</p>
+        </div>
+        <img class="numeral" src="assets/art/one.png" alt="1">
+        <img class="fairy wand" src="assets/art/fairy-wand.png" alt="">
+        <img class="bfly b5" src="assets/art/butterfly.png" alt="">
+      </div>
+
+      <div class="countdown reveal" data-target="2027-01-15T15:00:00+08:00" aria-live="polite">
+        <div class="tick"><span data-unit="days">00</span><small>Days</small></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="tick"><span data-unit="hours">00</span><small>Hours</small></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="tick"><span data-unit="minutes">00</span><small>Minutes</small></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="tick"><span data-unit="seconds">00</span><small>Seconds</small></div>
+      </div>
+    </section>
+
+    <section class="details">
+      <img class="corner-blooms" src="assets/art/corners.png" alt="">
+      <h2 class="script reveal" data-field="event.heading">Event details</h2>
+
+      <div class="date-stage reveal">
+        <div class="ring">
+          <img class="wreath" src="assets/art/wreath.png" alt="">
+          <div class="date-card" aria-label="January 15, 2027, 3:00 PM">
+            <span data-field="event.month">January</span>
+            <strong data-field="event.day">15, 2027</strong>
+            <em><b data-field="event.timeStart">3:00 PM</b></em>
+          </div>
+        </div>
+        <img class="cottage" src="assets/art/cottage.png" alt="">
+      </div>
+
+      <div class="venues single reveal">
+        <article class="venue">
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+            <span data-field="venues.0.name">Shakey's Pizza</span>
+          </h3>
+          <p data-field="venues.0.address">Sto. Tomas</p>
+          <a class="qr" data-field-href="venues.0.map" href="https://maps.app.goo.gl/zuB57185maVn7Dqp6">
+            <img class="frame" src="assets/art/qr-frame.png" alt="">
+            <img class="code" data-field-src="venues.0.qr" src="assets/art/qr-shakeys.png" alt="Map QR code for Shakey's Pizza in Sto. Tomas">
+          </a>
+        </article>
+      </div>
+
+      <img class="meadow" src="assets/art/meadow.png" alt="">
+    </section>
+
+    <section class="baby" aria-label="Baby Tilly">
+      <p class="baby-kicker reveal" data-field="child.kicker">Baby</p>
+      <div class="photo-set">
+        <figure class="shot shot-top reveal">
+          <img data-field-src="photos.0.src" src="assets/art/guest.png" alt="Photo in the flower garden">
+          <figcaption data-field="child.nickname">Tilly</figcaption>
+        </figure>
+        <div class="photo-row">
+          <figure class="shot reveal">
+            <img data-field-src="photos.1.src" src="assets/art/guest.png" alt="Photo in the flower garden">
+          </figure>
+          <figure class="shot reveal">
+            <img data-field-src="photos.2.src" src="assets/art/guest.png" alt="Photo in the flower garden">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="family">
+      <img class="corner-blooms" src="assets/art/corners.png" alt="">
+      <div class="scroll-wrap reveal">
+        <img class="scroll" src="assets/art/scroll.png" alt="">
+        <img class="around fly" src="assets/art/fairy-fly.png" alt="">
+        <img class="around lantern" src="assets/art/fairy-lantern.png" alt="">
+        <img class="around sit" src="assets/art/fairy-sit.png" alt="">
+        <img class="around bfly left" src="assets/art/butterfly.png" alt="">
+        <img class="around bfly right" src="assets/art/butterfly.png" alt="">
+        <img class="around flowers" src="assets/art/bouquet.png" alt="">
+        <div class="scroll-copy">
+          <h2 data-field="parents.heading">Proud Parents</h2>
+          <p class="names" data-field="parents.names">Mrs. Jennifer Casequin
+Mr. Impe Casequin</p>
+          <h2 data-field="godparents.heading">God Parents</h2>
+          <p class="lorem" data-field="godparents.note">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dress">
+      <div class="blossoms" aria-hidden="true">
+        <img class="bloom side left" src="assets/art/bloom-side.png" alt="">
+        <img class="bloom top left" src="assets/art/bloom-top.png" alt="">
+        <img class="bloom top right" src="assets/art/bloom-top.png" alt="">
+        <img class="bloom side right" src="assets/art/bloom-side.png" alt="">
+      </div>
+      <div class="dress-frame reveal">
+        <img class="bow" src="assets/art/bow.png" alt="">
+        <img class="dragon" src="assets/art/dragonfly.png" alt="">
+        <img class="dust" src="assets/art/fairy-dust.png" alt="">
+        <img class="wand" src="assets/art/fairy-wand.png" alt="">
+        <img class="bfly d1" src="assets/art/butterfly.png" alt="">
+        <img class="bfly d2" src="assets/art/butterfly.png" alt="">
+        <img class="bfly d3" src="assets/art/butterfly.png" alt="">
+        <div class="dress-copy">
+          <h2 data-field="dressCode.heading">Dress Code</h2>
+          <p data-field="dressCode.line">Baby Pink, Pastel Peach
+Buttercream, Mint Green
+Baby Blue, Lavender
+Warm Cream</p>
+          <div class="swatches" data-swatches>
+            <span style="background:#f4a8b8"></span>
+            <span style="background:#f6c1bc"></span>
+            <span style="background:#c9cda8"></span>
+            <span style="background:#8d6b58"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <img class="rsvp-blooms" src="assets/art/bouquet.png" alt="">
+      <form class="card reveal" id="rsvp-form">
+        <img class="reader" src="assets/art/reader.png" alt="">
+        <img class="shroom" src="assets/art/mushroom.png" alt="">
+        <h2 data-field="rsvp.heading">RSVP</h2>
+        <label class="field">
+          <span data-field="rsvp.nameLabel">Your name</span>
+          <input name="name" type="text" maxlength="80" required autocomplete="name">
+        </label>
+        <fieldset>
+          <legend data-field="rsvp.comingLabel">Are you coming?</legend>
+          <label class="choice"><input type="radio" name="attending" value="yes" required><span data-field="rsvp.yes">Absolutely, wouldn’t miss it!</span></label>
+          <label class="choice"><input type="radio" name="attending" value="no"><span data-field="rsvp.no">Can’t make it this time.</span></label>
+        </fieldset>
+        <label class="field">
+          <span data-field="rsvp.songLabel">Nominate a song for our playlist</span>
+          <input name="song" type="text" maxlength="140">
+        </label>
+        <button type="submit" data-field="rsvp.button">RSVP now</button>
+        <p class="note" id="rsvp-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>

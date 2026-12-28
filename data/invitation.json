@@ -1,0 +1,57 @@
+{
+  "title": "Tilly’s Fairy First Birthday",
+  "child": {
+    "name": "Tilly’s",
+    "script": "fairy first",
+    "nickname": "Tilly",
+    "kicker": "Baby"
+  },
+  "invite": {
+    "kicker": "please join us for",
+    "occasion": "Birthday"
+  },
+  "event": {
+    "heading": "Event details",
+    "dateLine": "January 15, 2027",
+    "month": "January",
+    "day": "15, 2027",
+    "timeLine": "3:00 PM",
+    "timeStart": "3:00 PM",
+    "startsAt": "2027-01-15T15:00:00+08:00"
+  },
+  "venues": [
+    {
+      "name": "Shakey's Pizza",
+      "address": "Sto. Tomas",
+      "map": "https://maps.app.goo.gl/zuB57185maVn7Dqp6",
+      "qr": "assets/art/qr-shakeys.png"
+    }
+  ],
+  "parents": {
+    "heading": "Proud Parents",
+    "names": "Mrs. Jennifer Casequin\nMr. Impe Casequin"
+  },
+  "godparents": {
+    "heading": "God Parents",
+    "note": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+  },
+  "dressCode": {
+    "heading": "Dress Code",
+    "line": "Baby Pink, Pastel Peach\nButtercream, Mint Green\nBaby Blue, Lavender\nWarm Cream",
+    "swatches": ["#FFB7CE", "#FFDAB9", "#FFFACD", "#C1E1C1", "#BFEFFF", "#E6E6FA", "#FFFDD0"]
+  },
+  "rsvp": {
+    "heading": "RSVP",
+    "nameLabel": "Your name",
+    "comingLabel": "Are you coming?",
+    "yes": "Absolutely, wouldn’t miss it!",
+    "no": "Can’t make it this time.",
+    "songLabel": "Nominate a song for our playlist",
+    "button": "RSVP now"
+  },
+  "photos": [
+    { "src": "assets/art/guest.png", "alt": "Photo in the flower garden" },
+    { "src": "assets/art/guest.png", "alt": "Photo in the flower garden" },
+    { "src": "assets/art/guest.png", "alt": "Photo in the flower garden" }
+  ]
+}
