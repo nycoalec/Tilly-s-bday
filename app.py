@@ -11,11 +11,10 @@ from __future__ import annotations
 
 import json
 import os
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import requests
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
@@ -45,28 +44,27 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
 def supabase_request(method: str, query: str, payload: dict | None = None):
     if not SUPABASE_KEY:
         raise RuntimeError("Add SUPABASE_KEY to the .env file.")
-    body = None if payload is None else json.dumps(payload).encode("utf-8")
-    request = urllib.request.Request(
-        SUPABASE_URL + "/rest/v1/rsvps" + query,
-        data=body,
-        method=method,
-        headers={
-            "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + SUPABASE_KEY,
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Prefer": "return=minimal" if method == "POST" else "return=representation",
-        },
-    )
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            raw = response.read()
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")
-        raise RuntimeError(detail or "Supabase could not save that reply.") from exc
-    if not raw:
+        response = requests.request(
+            method,
+            SUPABASE_URL + "/rest/v1/rsvps" + query,
+            json=payload,
+            headers={
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + SUPABASE_KEY,
+                "Accept": "application/json",
+                "Prefer": "return=minimal" if method == "POST" else "return=representation",
+            },
+            timeout=20,
+        )
+    except requests.RequestException as exc:
+        raise RuntimeError("Supabase could not be reached.") from exc
+    if response.status_code >= 400:
+        detail = response.text.strip() or "Supabase could not save that reply."
+        raise RuntimeError(detail[:300])
+    if not response.content:
         return None
-    return json.loads(raw.decode("utf-8"))
+    return response.json()
 
 
 def load_rsvps() -> list:
@@ -111,7 +109,7 @@ class InvitationHandler(SimpleHTTPRequestHandler):
         if path == "/api/rsvps":
             try:
                 rows = load_rsvps()
-            except (OSError, RuntimeError, urllib.error.URLError) as exc:
+            except (OSError, RuntimeError) as exc:
                 self._send_json(500, {"ok": False, "error": str(exc) or "The guest list could not be loaded."})
                 return
             self._send(200, json.dumps(rows, indent=2).encode("utf-8"), "application/json; charset=utf-8")
@@ -139,7 +137,7 @@ class InvitationHandler(SimpleHTTPRequestHandler):
 
         try:
             code, body = save_rsvp(payload)
-        except (OSError, RuntimeError, urllib.error.URLError) as exc:
+        except (OSError, RuntimeError) as exc:
             self._send_json(500, {"ok": False, "error": str(exc) or "The guest list could not be saved."})
             return
         self._send_json(code, body)
@@ -173,7 +171,7 @@ def invitation_api():
 def rsvps_api():
     try:
         rows = load_rsvps()
-    except (OSError, RuntimeError, urllib.error.URLError) as exc:
+    except (OSError, RuntimeError) as exc:
         return {"ok": False, "error": str(exc) or "The guest list could not be loaded."}, 500
     body = json.dumps(rows, indent=2)
     return body, 200, {"Content-Type": "application/json; charset=utf-8"}
@@ -189,7 +187,7 @@ def rsvp_api():
         return {"ok": False, "error": "Could not read that reply."}, 400
     try:
         code, body = save_rsvp(payload)
-    except (OSError, RuntimeError, urllib.error.URLError) as exc:
+    except (OSError, RuntimeError) as exc:
         return {"ok": False, "error": str(exc) or "The guest list could not be saved."}, 500
     return body, code
 
