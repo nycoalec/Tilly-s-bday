@@ -72,7 +72,7 @@ p, h1, h2, h3, ul { margin: 0; }
 }
 .crest-copy {
   position: absolute;
-  left: 53%;
+  left: 51%;
   top: 33%;
   width: 70%;
   transform: translateX(-50%);
@@ -119,7 +119,7 @@ h1 {
   align-items: flex-start;
   gap: 0.35rem;
   padding: 0.2rem 1rem 2.6rem;
-  color: #f3b0b6;
+  color: #C08081;
 }
 .tick { text-align: center; min-width: 4.2rem; }
 .tick span {
@@ -136,7 +136,7 @@ h1 {
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #f0c3c6;
+  color: #C08081;
 }
 .colon {
   font-size: 2.4rem;
@@ -452,7 +452,7 @@ h1 {
   background: var(--card);
   border: 1.5px solid #f3c3cb;
   border-radius: 28px;
-  padding: 2.2rem 1.4rem 1.6rem;
+  padding: 2.2rem 1.4rem 5.2rem;
   box-shadow: var(--shadow);
 }
 .card h2 {
@@ -537,6 +537,29 @@ h1 {
   font-size: 0.92rem;
   color: var(--brown);
 }
+.card .download {
+  position: absolute;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f6d5db;
+  color: #7a4450;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 8px 18px rgba(158, 104, 112, 0.18);
+}
+.card .download svg { width: 22px; height: 22px; fill: currentColor; }
+.card .download:hover { background: #f0b7c0; }
 
 body.is-loading { overflow: hidden; }
 .loader {

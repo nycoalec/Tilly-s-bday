@@ -91,6 +91,29 @@
       });
   });
 
+  document.getElementById("download-rsvps").addEventListener("click", function () {
+    note.textContent = "Preparing the guest list…";
+    fetch("/api/rsvps")
+      .then(function (res) {
+        if (!res.ok) throw new Error("missing");
+        return res.json();
+      })
+      .then(function (rows) {
+        const file = new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "rsvp-names.json";
+        link.click();
+        URL.revokeObjectURL(link.href);
+        note.textContent = rows.length
+          ? "Downloaded " + rows.length + (rows.length === 1 ? " name." : " names.")
+          : "No names have been saved yet.";
+      })
+      .catch(function () {
+        note.textContent = "The guest list could not be downloaded.";
+      });
+  });
+
   const loader = document.getElementById("loader");
   const started = Date.now();
   const reveals = document.querySelectorAll(".reveal");
