@@ -13,9 +13,22 @@ import json
 import os
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import socket
 from pathlib import Path
-import requests
 from urllib.parse import urlparse
+
+import requests
+
+# Vercel's runtime fails a normal IPv4+IPv6 lookup with "Device or resource busy".
+os.environ["RES_OPTIONS"] = "single-request"
+_orig_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    return _orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+
+
+socket.getaddrinfo = _ipv4_getaddrinfo
 
 ROOT = Path(__file__).resolve().parent
 INVITATION = ROOT / "data" / "invitation.json"
@@ -37,7 +50,8 @@ def load_dotenv() -> None:
 
 
 load_dotenv()
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://phcgaclahjsxxquhysrj.supabase.co").rstrip("/")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://phcgaciahjsxxquhysrj.supabase.co").rstrip("/")
+SUPABASE_URL = SUPABASE_URL.replace("phcgaclahjsxxquhysrj", "phcgaciahjsxxquhysrj")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
 
 
