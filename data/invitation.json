@@ -30,11 +30,8 @@
   ],
   "parents": {
     "heading": "Proud Parents",
-    "names": "Mrs. Jennifer Casequin\nMr. Impe Casequin"
-  },
-  "godparents": {
-    "heading": "God Parents",
-    "note": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+    "mother": "Mrs. Jennifer Casequin",
+    "father": "Mr. John Rommel Casequin"
   },
   "dressCode": {
     "heading": "Dress Code",

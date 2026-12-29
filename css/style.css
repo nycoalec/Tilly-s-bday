@@ -409,42 +409,42 @@ h1 {
 .around.flowers { width: 42%; left: 29%; bottom: 4%; opacity: 0.95; }
 .scroll-copy {
   position: absolute;
-  inset: 17% 14% 15%;
+  inset: 16% 10% 22%;
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
+  align-items: center;
 }
 .scroll-copy h2 {
-  font-size: clamp(2.55rem, 7.6vw, 3.35rem);
+  font-size: clamp(2.7rem, 8vw, 3.5rem);
   line-height: 1;
   color: #e7a0ab;
 }
-.scroll-copy .names { margin-top: 1.25rem; }
-.scroll-copy h2 + h2,
-.scroll-copy .names + h2 { margin-top: 1.85rem; }
-.scroll-copy .lorem { margin-top: 1.55rem; }
-.names, .lorem {
-  color: var(--brown);
-  font-size: 0.98rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
 .names {
-  letter-spacing: 0.14em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72rem;
+  margin-top: 1.35rem;
+  color: var(--brown);
+  font-size: clamp(0.84rem, 2.7vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  white-space: pre-line;
-  line-height: 1.9;
+  line-height: 1.35;
 }
-.lorem {
-  letter-spacing: 0.01em;
-  text-transform: none;
-  font-weight: 500;
-  line-height: 1.55;
-  padding: 0 0.6rem;
+.names span {
+  display: block;
+  max-width: 16.5rem;
+  text-wrap: balance;
 }
-.ninongs, .ninangs { list-style: none; padding: 0; }
-.ninangs { margin-top: 0.45rem; }
+.name-mark {
+  width: 42px;
+  height: 1px;
+  margin: 0.15rem 0;
+  background: #e7a0ab;
+}
 
 .notes {
   background: var(--blush);
@@ -780,6 +780,8 @@ body.is-loading { overflow: hidden; }
   h1 { letter-spacing: 0.06em; font-size: 2.85rem; }
   .script-line { letter-spacing: 0.06em; font-size: 2.35rem; }
   .occasion { letter-spacing: 0.04em; font-size: 1.45rem; }
+  .scroll-copy h2 { font-size: 2.55rem; }
+  .names { font-size: 0.74rem; letter-spacing: 0.04em; gap: 0.55rem; margin-top: 1rem; }
   .details-head img { width: 34px; }
   .date-card { width: 68%; top: 46%; }
   .date-card span { letter-spacing: 0.28em; text-indent: 0.28em; font-size: 0.95rem; }
