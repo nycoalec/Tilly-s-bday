@@ -775,7 +775,7 @@ body.is-loading { overflow: hidden; }
   .fairy.fly { width: 32%; top: 22%; }
   .fairy.wand { width: 30%; top: 58%; }
   .numeral { width: 26%; }
-  .crest-copy { width: 62%; top: 31%; left: 50%; }
+  .crest-copy { width: 62%; top: 41%; left: 50%; }
   .kicker { letter-spacing: 0.16em; font-size: 0.72rem; }
   h1 { letter-spacing: 0.06em; font-size: 2.85rem; }
   .script-line { letter-spacing: 0.06em; font-size: 2.35rem; }
