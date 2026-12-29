@@ -686,6 +686,29 @@ h1 {
 .card .download svg { width: 22px; height: 22px; fill: currentColor; }
 .card .download:hover { background: #f0b7c0; }
 
+.music {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f6d5db;
+  color: #9f7260;
+  box-shadow: 0 10px 24px rgba(158, 104, 112, 0.22);
+  cursor: pointer;
+}
+.music svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music.is-on { animation: music-pulse 1.8s ease-in-out infinite; }
+@keyframes music-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
 body.is-loading { overflow: hidden; }
 .loader {
   position: fixed;

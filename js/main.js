@@ -137,6 +137,41 @@
     reveals.forEach(function (el) { watcher.observe(el); });
   }
 
+  const song = document.getElementById("song");
+  const music = document.getElementById("music");
+  let wanted = true;
+  song.volume = 0.45;
+
+  function setPlaying(on) {
+    music.classList.toggle("is-on", on);
+    music.setAttribute("aria-pressed", on ? "true" : "false");
+    music.setAttribute("aria-label", on ? "Pause the song" : "Play the song");
+  }
+
+  function startSong() {
+    if (!wanted || !song.paused) return;
+    const playing = song.play();
+    if (playing && playing.then) {
+      playing.then(function () { setPlaying(true); }).catch(function () { setPlaying(false); });
+    }
+  }
+
+  music.addEventListener("click", function () {
+    if (song.paused) {
+      wanted = true;
+      startSong();
+    } else {
+      wanted = false;
+      song.pause();
+      setPlaying(false);
+    }
+  });
+
+  document.addEventListener("pointerdown", function (event) {
+    if (music.contains(event.target)) return;
+    startSong();
+  });
+
   function openInvitation() {
     const wait = Math.max(0, 1900 - (Date.now() - started));
     setTimeout(function () {
@@ -144,6 +179,7 @@
       loader.setAttribute("aria-hidden", "true");
       document.body.classList.remove("is-loading");
       watchScroll();
+      startSong();
     }, wait);
   }
 
