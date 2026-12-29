@@ -143,6 +143,7 @@
   song.volume = 0.45;
 
   function setPlaying(on) {
+    music.classList.add("ready");
     music.classList.toggle("is-on", on);
     music.setAttribute("aria-pressed", on ? "true" : "false");
     music.setAttribute("aria-label", on ? "Pause the song" : "Play the song");
@@ -152,22 +153,12 @@
     if (!wanted || !song.paused) return;
     const playing = song.play();
     if (playing && playing.then) {
-      playing.then(function () {
-        setPlaying(true);
-        window.removeEventListener("pointerdown", nudge);
-        window.removeEventListener("touchstart", nudge);
-        window.removeEventListener("scroll", nudge);
-        window.removeEventListener("keydown", nudge);
-      }).catch(function () {});
+      playing.then(function () { setPlaying(true); }).catch(function () {});
     }
   }
 
-  function nudge(event) {
-    if (event && event.target && music.contains(event.target)) return;
-    startSong();
-  }
-
-  music.addEventListener("click", function () {
+  music.addEventListener("click", function (event) {
+    event.stopPropagation();
     if (song.paused) {
       wanted = true;
       startSong();
@@ -181,10 +172,21 @@
   song.autoplay = true;
   startSong();
   song.addEventListener("canplay", startSong);
-  window.addEventListener("pointerdown", nudge, { passive: true });
-  window.addEventListener("touchstart", nudge, { passive: true });
-  window.addEventListener("scroll", nudge, { passive: true });
-  window.addEventListener("keydown", nudge);
+  song.addEventListener("loadeddata", startSong);
+  ["click", "touchend", "pointerup"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      if (music.contains(event.target)) return;
+      startSong();
+    }, true);
+  });
+  const retry = setInterval(function () {
+    if (!song.paused) {
+      clearInterval(retry);
+      return;
+    }
+    startSong();
+  }, 400);
+  setTimeout(function () { clearInterval(retry); }, 8000);
 
   function openInvitation() {
     const wait = Math.max(0, 1900 - (Date.now() - started));

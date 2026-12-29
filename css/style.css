@@ -691,6 +691,8 @@ h1 {
   right: 16px;
   bottom: 16px;
   z-index: 30;
+  opacity: 0;
+  pointer-events: none;
   width: 52px;
   height: 52px;
   display: grid;
@@ -703,6 +705,7 @@ h1 {
   cursor: pointer;
 }
 .music svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music.ready { opacity: 1; pointer-events: auto; }
 .music.is-on { animation: music-pulse 1.8s ease-in-out infinite; }
 @keyframes music-pulse {
   0%, 100% { transform: scale(1); }
