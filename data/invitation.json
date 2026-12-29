@@ -14,7 +14,8 @@
     "heading": "Event details",
     "dateLine": "January 15, 2027",
     "month": "January",
-    "day": "15, 2027",
+    "day": "15",
+    "year": "2027",
     "timeLine": "3:00 PM",
     "timeStart": "3:00 PM",
     "startsAt": "2027-01-15T15:00:00+08:00"

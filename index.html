@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=details3">
 </head>
 <body class="is-loading">
   <div class="loader" id="loader" role="status" aria-live="polite">
@@ -60,14 +60,19 @@
 
     <section class="details">
       <img class="corner-blooms" src="assets/art/corners.png" alt="">
-      <h2 class="script reveal" data-field="event.heading">Event details</h2>
+      <div class="details-head reveal">
+        <img src="assets/art/butterfly.png" alt="">
+        <h2 class="script" data-field="event.heading">Event details</h2>
+        <img src="assets/art/butterfly.png" alt="">
+      </div>
 
       <div class="date-stage reveal">
         <div class="ring">
           <img class="wreath" src="assets/art/wreath.png" alt="">
           <div class="date-card" aria-label="January 15, 2027, 3:00 PM">
             <span data-field="event.month">January</span>
-            <strong data-field="event.day">15, 2027</strong>
+            <strong data-field="event.day">15</strong>
+            <b class="year" data-field="event.year">2027</b>
             <em><b data-field="event.timeStart">3:00 PM</b></em>
           </div>
         </div>
@@ -76,15 +81,17 @@
 
       <div class="venues single reveal">
         <article class="venue">
+          <p class="venue-kicker">Where to celebrate</p>
           <h3>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
             <span data-field="venues.0.name">Shakey's Pizza</span>
           </h3>
-          <p data-field="venues.0.address">Sto. Tomas</p>
+          <p class="venue-place" data-field="venues.0.address">Sto. Tomas</p>
           <a class="qr" data-field-href="venues.0.map" href="https://maps.app.goo.gl/zuB57185maVn7Dqp6">
             <img class="frame" src="assets/art/qr-frame.png" alt="">
             <img class="code" data-field-src="venues.0.qr" src="assets/art/qr-shakeys.png" alt="Map QR code for Shakey's Pizza in Sto. Tomas">
           </a>
+          <a class="map-link" data-field-href="venues.0.map" href="https://maps.app.goo.gl/zuB57185maVn7Dqp6">Open the map</a>
         </article>
       </div>
 
