@@ -464,6 +464,14 @@ h1 {
   margin: 0 auto 0.45rem;
 }
 .tip-mark svg { width: 76px; height: 76px; display: block; }
+.reminders {
+  width: min(560px, 94%);
+  margin: 1.3rem auto 0;
+}
+.reminders img {
+  width: 100%;
+  border-radius: 22px;
+}
 
 .dress { padding-bottom: 1rem; }
 .dress-frame { position: relative; margin-top: -8px; }
