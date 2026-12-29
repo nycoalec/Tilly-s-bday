@@ -152,8 +152,19 @@
     if (!wanted || !song.paused) return;
     const playing = song.play();
     if (playing && playing.then) {
-      playing.then(function () { setPlaying(true); }).catch(function () { setPlaying(false); });
+      playing.then(function () {
+        setPlaying(true);
+        window.removeEventListener("pointerdown", nudge);
+        window.removeEventListener("touchstart", nudge);
+        window.removeEventListener("scroll", nudge);
+        window.removeEventListener("keydown", nudge);
+      }).catch(function () {});
     }
+  }
+
+  function nudge(event) {
+    if (event && event.target && music.contains(event.target)) return;
+    startSong();
   }
 
   music.addEventListener("click", function () {
@@ -167,10 +178,13 @@
     }
   });
 
-  document.addEventListener("pointerdown", function (event) {
-    if (music.contains(event.target)) return;
-    startSong();
-  });
+  song.autoplay = true;
+  startSong();
+  song.addEventListener("canplay", startSong);
+  window.addEventListener("pointerdown", nudge, { passive: true });
+  window.addEventListener("touchstart", nudge, { passive: true });
+  window.addEventListener("scroll", nudge, { passive: true });
+  window.addEventListener("keydown", nudge);
 
   function openInvitation() {
     const wait = Math.max(0, 1900 - (Date.now() - started));
