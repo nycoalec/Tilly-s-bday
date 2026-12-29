@@ -176,15 +176,15 @@ h1 {
 .date-card {
   position: absolute;
   left: 50%;
-  top: 44%;
+  top: 47%;
   z-index: 1;
-  width: 34%;
+  width: 62%;
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.02rem;
+  gap: 0;
   padding: 0.2rem 0.15rem;
   color: var(--brown);
   text-align: center;
@@ -198,41 +198,43 @@ h1 {
   text-align: center;
 }
 .date-card span {
-  letter-spacing: 0.28em;
-  text-indent: 0.28em;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
   text-transform: uppercase;
-  font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+  font-size: clamp(1.05rem, 3.6vw, 1.45rem);
   font-weight: 600;
 }
 .date-card strong {
-  font-size: clamp(2.4rem, 8vw, 3.4rem);
-  font-weight: 600;
-  line-height: 0.9;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(5.4rem, 20vw, 7.4rem);
+  font-weight: 400;
+  line-height: 0.72;
+  margin-top: 0.02em;
   color: var(--pink);
 }
 .date-card .year {
-  margin-top: 0.05rem;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
-  font-size: clamp(0.95rem, 3vw, 1.25rem);
+  margin-top: 0.15rem;
+  letter-spacing: 0.38em;
+  text-indent: 0.38em;
+  font-size: clamp(1.15rem, 3.8vw, 1.55rem);
   font-weight: 600;
   color: var(--gold);
 }
 .date-card em {
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   font-style: normal;
 }
 .date-card em b {
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-indent: 0.16em;
-  font-size: clamp(0.72rem, 2.3vw, 0.92rem);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  font-size: clamp(0.95rem, 3.1vw, 1.2rem);
   text-transform: uppercase;
   color: var(--brown);
 }
 .cottage {
-  width: 42%;
-  margin: -18% auto 0.2rem;
+  width: 46%;
+  margin: -24% auto 0.2rem;
   position: relative;
   z-index: 2;
   filter: drop-shadow(0 12px 16px rgba(120, 90, 70, 0.18));
@@ -779,9 +781,11 @@ body.is-loading { overflow: hidden; }
   .script-line { letter-spacing: 0.06em; font-size: 2.35rem; }
   .occasion { letter-spacing: 0.04em; font-size: 1.45rem; }
   .details-head img { width: 34px; }
-  .date-card { width: 42%; top: 43%; }
-  .date-card span { letter-spacing: 0.2em; text-indent: 0.2em; }
-  .date-card .year { letter-spacing: 0.16em; text-indent: 0.16em; }
+  .date-card { width: 68%; top: 46%; }
+  .date-card span { letter-spacing: 0.28em; text-indent: 0.28em; font-size: 0.95rem; }
+  .date-card strong { font-size: 5rem; }
+  .date-card .year { letter-spacing: 0.26em; text-indent: 0.26em; font-size: 1.05rem; }
+  .date-card em b { font-size: 0.82rem; letter-spacing: 0.16em; text-indent: 0.16em; }
   .venues { gap: 0.4rem; }
   .venues.single { width: min(300px, 86%); }
   .venue { padding: 1.05rem 0.85rem 1rem; }
