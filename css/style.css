@@ -95,7 +95,7 @@ h1 {
   text-transform: uppercase;
   margin-top: 0.2em;
 }
-.script-line, .script, .dress-copy h2, .scroll-copy h2, .card h2, .shot figcaption {
+.script-line, .script, .dress-copy h2, .scroll-copy h2, .card h2, .shot figcaption, .notes h2, .note-script {
   font-family: "Great Vibes", cursive;
   font-weight: 400;
   color: var(--script);
@@ -396,6 +396,74 @@ h1 {
 }
 .ninongs, .ninangs { list-style: none; padding: 0; }
 .ninangs { margin-top: 0.45rem; }
+
+.notes {
+  background: var(--blush);
+  padding: 0.4rem 0 2.2rem;
+}
+.note-card {
+  position: relative;
+  width: min(520px, 90%);
+  margin: 1.2rem auto 0;
+  padding: 1.6rem 1.4rem 1.3rem;
+  text-align: center;
+  background: #fffaf7;
+  border: 1.5px solid #f3c3cb;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+.note-wing {
+  position: absolute;
+  width: 52px;
+  pointer-events: none;
+}
+.note-wing.left { left: 10px; top: 18px; }
+.note-wing.right { right: 10px; top: 34px; transform: scaleX(-1); }
+.note-card h2 {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  color: #e7a0ab;
+  font-size: clamp(2.8rem, 9vw, 3.6rem);
+  line-height: 0.9;
+}
+.note-card p {
+  margin: 0.85rem auto 0;
+  max-width: 34rem;
+  color: var(--brown);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.note-script {
+  margin-top: 0.35rem;
+  color: var(--script);
+  font-size: 1.85rem;
+  line-height: 1;
+}
+.note-soft { font-style: italic; }
+.note-fairy {
+  width: min(180px, 46%);
+  margin: 0.8rem auto 0;
+}
+.tips {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 0.8rem;
+  margin: 1.2rem 0 0.2rem;
+  padding: 0;
+}
+.tips li {
+  color: var(--brown);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tip-mark {
+  display: block;
+  width: 76px;
+  margin: 0 auto 0.45rem;
+}
+.tip-mark svg { width: 76px; height: 76px; display: block; }
 
 .dress { padding-bottom: 1rem; }
 .dress-frame { position: relative; margin-top: -8px; }
